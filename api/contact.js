@@ -24,14 +24,16 @@ module.exports = async (req, res) => {
 
   const lead = {
     name: clean(body.name, 100),
+    email: clean(body.email, 120),
     phone: clean(body.phone, 40),
     business: clean(body.business, 120),
     trade: clean(body.trade, 60),
     website: clean(body.website, 200),
   };
 
-  if (!lead.name || !lead.phone) {
-    return res.status(400).json({ error: 'Name and phone are required' });
+  const emailOk = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(lead.email);
+  if (!lead.name || !emailOk) {
+    return res.status(400).json({ error: 'Name and a valid email are required' });
   }
 
   const { RESEND_API_KEY, LEAD_TO, LEAD_FROM } = process.env;
@@ -42,7 +44,8 @@ module.exports = async (req, res) => {
 
   const rows = [
     ['Name', lead.name],
-    ['Phone', lead.phone],
+    ['Email', lead.email],
+    ...(lead.phone ? [['Phone', lead.phone]] : []),
     ['Business', lead.business || '-'],
     ['Trade', lead.trade || '-'],
     ['Current website', lead.website || '-'],
@@ -53,7 +56,7 @@ module.exports = async (req, res) => {
     <table style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">
       ${rows.map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#666">${k}</td><td style="padding:6px 0"><b>${esc(v)}</b></td></tr>`).join('')}
     </table>
-    <p style="font-family:Arial,sans-serif"><a href="tel:${esc(lead.phone.replace(/[^\d+]/g, ''))}">Call ${esc(lead.name)} now</a></p>`;
+    <p style="font-family:Arial,sans-serif">Reply to this email to answer ${esc(lead.name)} directly.</p>`;
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
 
@@ -64,6 +67,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         from: LEAD_FROM,
         to: LEAD_TO.split(',').map((s) => s.trim()),
+        reply_to: lead.email,
         subject: `New mockup request: ${lead.business || lead.name}${lead.trade ? ` (${lead.trade})` : ''}`,
         html,
         text,

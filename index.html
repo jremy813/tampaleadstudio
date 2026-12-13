@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TampaLead Studio</title>
 <meta name="claude:search" content="Website for TampaLead Studio, a one-person Tampa Bay web studio that builds phone-first websites for local service businesses. The hero is a fan of bridge cables, like the Sunshine Skyway, that visitors pluck with the cursor like strings, with optional sound. Visitors try a live homepage generator for their own business, read why local sites lose calls, see the process and pricing, and request a free mockup. Signal orange, white and black, with stretching variable-width type, smooth scrolling and a custom cursor, in the style of an award-winning agency site.">
-<meta name="description" content="Phone-first websites for Tampa Bay service businesses. Type your business name and see your new homepage now, then get a free custom mockup. Call (813) 452-0556.">
+<meta name="description" content="Phone-first websites for Tampa Bay service businesses. Type your business name and see your new homepage now, then get a free custom mockup. Email jeremy@tampaleadstudio.com.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff4a1c'/%3E%3Cpath d='M22 4v24M22 5 4 26M22 5 10 26M22 5 16 26M22 5 28 26' stroke='%23141210' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
       <a class="lk" href="#process">Process</a>
       <a class="lk" href="#pricing">Pricing</a>
       <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound for the bridge cables"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
-      <a class="call" href="tel:+18134520556" aria-label="Call (813) 452-0556"><span class="cl-l">(813) 452-0556</span><span class="cl-s">Call now</span></a>
+      <a class="call" href="#start"><span class="cl-l">Get a free mockup</span><span class="cl-s">Free mockup</span></a>
     </nav>
   </div>
 </header>
@@ -306,7 +306,7 @@ select{cursor:pointer}
       <p>No six-week discovery phase, no account managers. Here's exactly what happens after you call.</p>
     </div>
     <div class="stack">
-      <article class="card" style="--i:0;--cb:var(--or);--ct:#141210"><span class="d">Day 1</span><div><h3>A 15-minute call</h3><p>We talk about your services, your area and the jobs you want more of. That's all I need to start.</p></div></article>
+      <article class="card" style="--i:0;--cb:var(--or);--ct:#141210"><span class="d">Day 1</span><div><h3>You tell me about your business</h3><p>Fill out the short form or send me an email: your services, your area and the jobs you want more of. That's all I need to start.</p></div></article>
       <article class="card" style="--i:1;--cb:var(--pk);--ct:#141210"><span class="d">Day 3</span><div><h3>Your free mockup</h3><p>Your new homepage lands on your phone. Ask for changes, or walk away and owe nothing.</p></div></article>
       <article class="card" style="--i:2;--cb:#ece8e1;--ct:#141210"><span class="d">Day 12</span><div><h3>The full build</h3><p>Service pages, copy written for you, quote forms, call tracking and your Google Business Profile.</p></div></article>
       <article class="card" style="--i:3;--cb:#141210;--ct:#f6f3ee"><span class="d" style="color:var(--or)">Day 14</span><div><h3>You go live</h3><p>Your site launches on your domain. I handle hosting, security and the technical side from here on.</p></div></article>
@@ -371,10 +371,10 @@ select{cursor:pointer}
 <section class="sec me">
   <div class="wrap">
     <div class="grid">
-      <blockquote data-split>“You won't get an account manager. You'll get my cell number, and I'll be the one building your site.”</blockquote>
+      <blockquote data-split>“You won't get an account manager. You'll email me directly, and I'll be the one building your site.”</blockquote>
       <div class="who">
         <span><b>Jeremy</b>, founder. I live in South Tampa and only work with Bay area businesses, so we can meet at your shop, your job site or a coffee place near you.</span>
-        <a href="tel:+18134520556">(813) 452-0556</a>
+        <a href="mailto:jeremy@tampaleadstudio.com">jeremy@tampaleadstudio.com</a>
       </div>
     </div>
     <div class="faq" id="faq">
@@ -408,13 +408,13 @@ select{cursor:pointer}
     <h2 data-split>Let's make your phone ring.</h2>
     <div class="grid">
       <div>
-        <p class="lede">Tell me about your business. I'll call you for 15 minutes, then send your free homepage mockup within three business days. No deposit, no contract until you've seen it.</p>
-        <div class="c"><a href="tel:+18134520556">(813) 452-0556</a><a class="em" href="mailto:jeremy@tampaleadstudio.com">jeremy@tampaleadstudio.com</a></div>
+        <p class="lede">Tell me about your business and I'll email you your free homepage mockup within three business days. No calls needed, no deposit, and no contract until you've seen it.</p>
+        <div class="c"><a class="em" href="mailto:jeremy@tampaleadstudio.com">jeremy@tampaleadstudio.com</a></div>
       </div>
       <form class="form" id="form" novalidate>
         <div class="two">
           <label for="f-name">Your name<input id="f-name" autocomplete="name" required></label>
-          <label for="f-phone">Phone<input id="f-phone" type="tel" autocomplete="tel" required></label>
+          <label for="f-email">Email<input id="f-email" type="email" autocomplete="email" required></label>
         </div>
         <div class="two">
           <label for="f-co">Business name<input id="f-co" autocomplete="organization"></label>
@@ -457,13 +457,13 @@ footer{padding-bottom:110px}}
   <div class="wrap">
     <div class="ft">
       <span><b>TampaLead Studio</b><br>Websites for service businesses in Tampa, St. Pete, Clearwater and Brandon.</span>
-      <span><b>Tampa, <span id="clock">local time</span></b><br><a href="tel:+18134520556">(813) 452-0556</a> &nbsp; <a href="mailto:jeremy@tampaleadstudio.com">jeremy@tampaleadstudio.com</a></span>
+      <span><b>Tampa, <span id="clock">local time</span></b><br><a href="mailto:jeremy@tampaleadstudio.com">jeremy@tampaleadstudio.com</a></span>
     </div>
     <div class="mark" id="mark" aria-hidden="true">TampaLead<span>.</span></div>
     <div class="legal"><span>© 2026 TampaLead Studio</span><span><a href="#">Privacy policy</a> &nbsp; <a href="#">Terms of use</a></span></div>
   </div>
 </footer>
-<nav class="mbar" id="mbar" aria-label="Quick contact"><a href="tel:+18134520556">Call now</a><a href="#start">Free mockup</a></nav>
+<nav class="mbar" id="mbar" aria-label="Quick contact"><a href="mailto:jeremy@tampaleadstudio.com">Email me</a><a href="#start">Free mockup</a></nav>
 <div class="cur" id="cur" aria-hidden="true"><span></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -714,25 +714,25 @@ $('faqs').innerHTML = [
   ['I already have a website. Can you redo it?','Yes. I keep what works, like your domain and any pages Google already ranks, and move it over carefully.'],
   ['Do I own my website?','On the one-time plan you own the site and its files outright. On the monthly plan you can buy it out any time after the first 12 months.'],
   ['What if I cancel the monthly plan?','After the first 12 months you can cancel any time with 30 days\' notice. You keep your domain either way.'],
-  ['Do I need to write anything?','No. I write the copy from our call and send it to you to check. You just send photos of your work, or I help you pick some.']
+  ['Do I need to write anything?','No. I write the copy from what you tell me and send it to you to check. You just send photos of your work, or I help you pick some.']
 ].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
 
 // ---------- form ----------
 const form = $('form'), ok = $('ok'), sendBtn = form.querySelector('button[type=submit]');
 form.addEventListener('submit', async e=>{
   e.preventDefault();
-  const fn = $('f-name'), fp = $('f-phone'), name = fn.value.trim(), ph = fp.value.trim();
+  const fn = $('f-name'), fe = $('f-email'), name = fn.value.trim(), em = fe.value.trim();
   ok.hidden = false;
-  if(!name || !ph){ ok.textContent = 'Add your name and phone number so I can call you.'; (name?fp:fn).focus(); return; }
-  const data = { name, phone: ph, business: $('f-co').value.trim(), trade: $('f-trade').value, website: $('f-site').value.trim(), company_url: $('f-hp').value };
+  if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ ok.textContent = 'Add your name and a valid email so I can send you your mockup.'; (name?fe:fn).focus(); return; }
+  const data = { name, email: em, business: $('f-co').value.trim(), trade: $('f-trade').value, website: $('f-site').value.trim(), company_url: $('f-hp').value };
   sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; ok.textContent = 'Sending your request…';
   try{
     const r = await fetch('/api/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
     if(!r.ok) throw new Error('status ' + r.status);
-    ok.textContent = `Got it, ${name}. I'll call you at ${ph} within one business day, usually the same day.`;
+    ok.textContent = `Got it, ${name}. I'll email you at ${em} within one business day, usually the same day.`;
     form.reset(); sendBtn.textContent = 'Request sent';
   }catch(err){
-    ok.textContent = 'That didn\'t go through. Please call or text (813) 452-0556, or email jeremy@tampaleadstudio.com, and I\'ll get right back to you.';
+    ok.textContent = 'That didn\'t go through. Please email jeremy@tampaleadstudio.com and I\'ll get right back to you.';
     sendBtn.disabled = false; sendBtn.textContent = 'Request my free mockup';
   }
 });
