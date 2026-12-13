@@ -46,6 +46,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .snd svg{width:18px;height:18px}
 .snd[aria-pressed=true]{background:var(--or)}
 @media(max-width:900px){.pill .lk{display:none}}
+.pill .cl-s{display:none}
+@media(max-width:400px){.pill .cl-l{display:none}.pill .cl-s{display:inline}}
 @media(max-width:600px){.logo span{display:none}.logo{padding:7px}}
 .pill,.logo{flex:none}
 .nav .wrap{justify-content:space-between}
@@ -58,7 +60,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
       <a class="lk" href="#process">Process</a>
       <a class="lk" href="#pricing">Pricing</a>
       <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound for the bridge cables"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
-      <a class="call" href="tel:+18134520556">Call Jeremy</a>
+      <a class="call" href="tel:+18134520556" aria-label="Call (813) 452-0556"><span class="cl-l">(813) 452-0556</span><span class="cl-s">Call now</span></a>
     </nav>
   </div>
 </header>
@@ -104,6 +106,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sec{padding:clamp(90px,12vw,170px) 0}
 .big{font-size:clamp(48px,7.4vw,120px);font-variation-settings:"wdth" 110}
 .try .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,100px);align-items:center}
+.foryou{display:inline-block;margin:22px 0 -8px;background:var(--or);color:#141210;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
 .try .lead{font-size:19px;color:var(--mute);max-width:44ch;margin:26px 0 36px}
 .gen{display:grid;gap:18px;max-width:560px}
 .gen label{display:grid;gap:8px;font-size:14px;font-weight:500}
@@ -235,6 +238,7 @@ select{cursor:pointer}
   <div class="wrap grid">
     <div>
       <h2 class="big" data-split>Try it on your business.</h2>
+      <p class="foryou" id="foryou" hidden></p>
       <p class="lead">Type your business name and watch your homepage build itself. Then I'll design the real one for free, with your photos, services and phone number.</p>
       <form class="gen" id="gen" onsubmit="return false" aria-label="Preview your homepage">
         <label for="g-name">Business name<input id="g-name" value="Bayside Roofing" maxlength="34" autocomplete="organization"></label>
@@ -685,6 +689,17 @@ function gen(){
   site.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click', ()=>{ qSel = +b.dataset.i; site.querySelectorAll('.opts button').forEach(o=>o.setAttribute('aria-pressed', o===b)); $('est').textContent = x.p[qSel]; }));
   site.querySelectorAll('.slots button').forEach(b=>b.addEventListener('click', ()=>{ slot = +b.dataset.i; site.querySelectorAll('.slots button').forEach(o=>o.setAttribute('aria-pressed', o===b)); }));
 }
+// personal preview links: ?name=Bayside+Roofing&trade=Roofing&town=Brandon
+(()=>{
+  const q = new URLSearchParams(location.search), n = (q.get('name')||'').trim().slice(0,34), tw = (q.get('town')||'').trim().slice(0,24), tr = (q.get('trade')||'').trim().toLowerCase();
+  if(!n) return;
+  $('g-name').value = n;
+  if(tw) $('g-town').value = tw;
+  const match = names.find(x => x.toLowerCase() === tr) || names.find(x => tr && x.toLowerCase().startsWith(tr.split(' ')[0]));
+  if(match) $('g-trade').value = match;
+  const fy = $('foryou'); fy.textContent = `I made this preview for ${n}. Change anything below.`; fy.hidden = false;
+  setTimeout(()=>{ const t = $('try'); if(lenis) lenis.scrollTo(t, {duration:1.6}); else t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }, 900);
+})();
 ['g-name','g-town','g-trade'].forEach(id=>$(id).addEventListener('input', gen)); gen();
 $('g-go').addEventListener('click',()=>{ $('f-co').value = $('g-name').value.trim(); $('f-trade').value = $('g-trade').value; });
 const stage = $('stage'), phone = document.querySelector('.phone');
