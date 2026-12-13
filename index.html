@@ -30,6 +30,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.site:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -62,6 +63,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 </header>
 
 <style>
+@media (prefers-reduced-motion:no-preference){
+.js .hero .rise{opacity:0;transform:translateY(18px);animation:rise 1s var(--e) forwards;animation-delay:calc(var(--d,0)*90ms + 80ms)}
+.js .hero .stage{opacity:0;transform:translateY(48px) scale(.97);animation:rise 1.3s var(--e) .35s forwards}
+@keyframes rise{to{opacity:1;transform:none}}}
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(72px,9vw,120px);overflow:hidden}
 .hero .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:center}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:0 0 22px}
@@ -202,10 +207,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   <div class="wrap grid" id="top">
     <div>
       <p class="foryou" id="foryou" hidden></p>
-      <p class="kicker"><i aria-hidden="true"></i>Web design for Tampa Bay service businesses</p>
-      <h1>A website that brings you more customers.</h1>
-      <p class="lede">I design phone-first websites for local businesses. Type your business name and watch your new homepage appear, then I'll make the real one for free.</p>
-      <form class="gen" id="gen" onsubmit="return false" aria-label="Preview your homepage">
+      <p class="kicker rise" style="--d:0"><i aria-hidden="true"></i>Web design for Tampa Bay service businesses</p>
+      <h1 class="rise" style="--d:1">A website that brings you more customers.</h1>
+      <p class="lede rise" style="--d:2">I design phone-first websites for local businesses. Type your business name and watch your new homepage appear, then I'll make the real one for free.</p>
+      <form class="gen rise" style="--d:3" id="gen" onsubmit="return false" aria-label="Preview your homepage">
         <b>Preview your homepage</b>
         <div class="row">
           <label class="full" for="g-name">Business name<input id="g-name" value="Bayside Roofing" maxlength="34" autocomplete="organization"></label>
@@ -233,27 +238,73 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 
 <style>
 .why{background:var(--soft)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
-.card{background:var(--bg);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.card svg{width:28px;height:28px;color:var(--ac)}
-.card h3{font-size:20px;letter-spacing:-.02em}
-.card p{margin:0;color:var(--mute);font-size:16px}
-.fix{margin-top:40px;font-size:19px;max-width:60ch}
-.fix b{font-weight:600}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.story{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);margin-top:24px}
+.beats>div{min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.28;transition:opacity .5s var(--e)}
+.beats>div.on{opacity:1}
+.beats .n{font-size:14px;font-weight:500;color:#e5484d}
+.beats .fixb .n{color:var(--ac)}
+.beats h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;max-width:16ch}
+.beats p{margin:0;color:var(--mute);font-size:18px;max-width:42ch}
+.pin{position:sticky;top:11vh;height:78vh;display:grid;place-items:center}
+.sp{width:min(300px,35vh)}
+.sp .scr{background:#fff;padding-top:44px}
+.old{position:absolute;inset:44px 0 58px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;font-family:"Times New Roman",Times,serif;color:#333;background:#eceae4;transition:opacity .7s var(--e),transform .7s var(--e);transform-origin:50% 40%}
+.old .bar{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#666}
+.old .bar i{width:58px;height:16px;background:#c9c6bd}
+.old .img{height:27%;background:repeating-linear-gradient(45deg,#cfccc3 0 9px,#dad7cf 9px 18px)}
+.old h4{margin:6px 0 0;font-size:17px;font-weight:400}
+.old p{margin:0;font-size:7.5px;line-height:1.5;color:#666}
+.old .void{flex:1;border-radius:6px}
+.old .ft{font-size:6.5px;color:#888;border-top:1px solid #ccc;padding-top:6px}
+.old .mk{border-radius:6px;transition:box-shadow .45s var(--e),background .45s}
+.old .mk.lit{box-shadow:0 0 0 3px #e5484d,0 0 0 9px rgba(229,72,77,.18);background:rgba(229,72,77,.06)}
+.old .void.lit::after{content:"No button here";display:grid;place-items:center;height:100%;font:600 11px Geist,sans-serif;color:#e5484d}
+.old.zoom{transform:scale(1.9)}
+.sp .site{position:absolute;inset:44px 0 58px;height:auto;padding-bottom:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .7s var(--e)}
+.sp.fixed .old{opacity:0}
+.sp.fixed .site{opacity:1}
+.cards{display:none}
+@media(max-width:900px){.story{display:none}.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:40px}
+.card{background:var(--bg);border-radius:18px;padding:24px}.card h3{font-size:19px;letter-spacing:-.02em;margin:6px 0}.card p{margin:0;color:var(--mute);font-size:16px}.card .n{font-size:13px;font-weight:500;color:#e5484d}}
 </style>
 <section class="sec why" id="why">
   <div class="wrap">
     <h2 class="h2">Most local websites lose the customer.</h2>
-    <p class="lede">People find you on their phone, in a hurry. If the next step isn't obvious in a few seconds, they go back to Google and pick someone else.</p>
-    <div class="cards">
-      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><h3>The headline says nothing</h3><p>"Welcome to our website" doesn't tell a stranger what you do or where.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><h3>Contact info is buried</h3><p>The one thing a customer came for sits in tiny text at the bottom of the page.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h3>There's no next step</h3><p>No button to call, book or ask for a quote, so the visitor leaves.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>It's built for a desktop</h3><p>Pinching and zooming on a phone loses people before they read a word.</p></div>
+    <p class="lede">People find you on their phone, in a hurry. If the next step isn't obvious in a few seconds, they go back to Google and pick someone else. Here's what usually stops them.</p>
+    <div class="story">
+      <div class="beats" id="beats">
+        <div data-k="1"><span class="n">Problem 1</span><h3>The headline says nothing.</h3><p>"Welcome to our website" doesn't tell a stranger what you do, where, or why they should pick you.</p></div>
+        <div data-k="2"><span class="n">Problem 2</span><h3>Contact info is buried.</h3><p>The one thing a customer came for sits in tiny text at the very bottom of the page.</p></div>
+        <div data-k="3"><span class="n">Problem 3</span><h3>There's no next step.</h3><p>No button to call, book or ask for a quote. With nothing to tap, the visitor leaves.</p></div>
+        <div data-k="4"><span class="n">Problem 4</span><h3>It's built for a desktop.</h3><p>On a phone the text is too small to read without pinching and zooming, and most people won't.</p></div>
+        <div data-k="5" class="fixb"><span class="n">The fix</span><h3>Every site I build fixes all four.</h3><p>A headline that says what you do and where, contact buttons on every screen, and a layout designed for a thumb. Like the one you built above.</p></div>
+      </div>
+      <div class="pin">
+        <div class="phone sp" id="sp" aria-hidden="true">
+          <span class="isl"></span>
+          <div class="scr" id="scr2">
+            <div class="old" id="old">
+              <div class="bar"><i></i><span>Menu</span></div>
+              <div class="img"></div>
+              <h4 class="mk" data-m="1">Welcome to our website!</h4>
+              <p>We are a family owned and operated company proudly serving the community for many years with quality workmanship and customer satisfaction as our top priority.</p>
+              <p>Please browse our site to learn more about our company and the services we offer to residential and commercial customers.</p>
+              <div class="void mk" data-m="3"></div>
+              <div class="ft mk" data-m="2">Contact us: 813-555-0100 · info@example.com · © 2017</div>
+            </div>
+            <div class="site" id="site2"></div>
+            <div class="safari"><span class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="url2">ourcompany-fl.com</span></span></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <p class="fix"><b>Every site I build fixes all four from day one.</b> Clear headline, contact buttons on every screen, and a layout designed for a thumb.</p>
+    <div class="cards">
+      <div class="card"><span class="n">Problem 1</span><h3>The headline says nothing</h3><p>"Welcome to our website" doesn't tell a stranger what you do or where.</p></div>
+      <div class="card"><span class="n">Problem 2</span><h3>Contact info is buried</h3><p>The one thing a customer came for sits in tiny text at the bottom of the page.</p></div>
+      <div class="card"><span class="n">Problem 3</span><h3>There's no next step</h3><p>No button to call, book or ask for a quote, so the visitor leaves.</p></div>
+      <div class="card"><span class="n">Problem 4</span><h3>It's built for a desktop</h3><p>Pinching and zooming on a phone loses people before they read a word.</p></div>
+      <div class="card"><span class="n" style="color:var(--ac)">The fix</span><h3>Every site I build fixes all four</h3><p>Clear headline, contact buttons on every screen, and a layout designed for a thumb.</p></div>
+    </div>
   </div>
 </section>
 
@@ -339,7 +390,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 </section>
 
 <style>
-.start{background:var(--ink);color:var(--bg)}
+.start{background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
+.start::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,var(--ac) 38%,transparent),transparent 70%);pointer-events:none;transition:background .2s}
+.start .wrap{position:relative}
 .start .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start}
 .start .h2{color:var(--bg)}
 .start .lede{color:color-mix(in srgb,var(--bg) 70%,transparent)}
@@ -380,23 +433,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 </section>
 
 <style>
-footer{padding:36px 0 40px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer{padding:64px 0 36px;font-size:14px;color:var(--mute);overflow:hidden}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--mute)}
+.word{font-size:clamp(48px,11.6vw,170px);font-weight:600;letter-spacing:-.055em;line-height:.9;color:var(--ink);margin:0 0 40px;white-space:nowrap}
+.word span{color:var(--ac)}
 </style>
 <footer>
   <div class="wrap">
-    <span>© 2026 TampaLead Studio · Tampa Bay, Florida</span>
-    <span><a href="mailto:jeremy@tampaleadstudio.com">jeremy@tampaleadstudio.com</a></span>
+    <p class="word" aria-hidden="true">TampaLead<span>.</span></p>
+    <div class="row"><span>© 2026 TampaLead Studio, Tampa Bay, Florida</span><span><a href="mailto:jeremy@tampaleadstudio.com">jeremy@tampaleadstudio.com</a></span></div>
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
-const lenis = null;
+let lenis = null;
+if(window.Lenis && fine && !reduce){
+  lenis = new Lenis({lerp:.1, smoothWheel:true});
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click', e=>{ const t = document.querySelector(a.getAttribute('href')); if(!t || a.getAttribute('href').length < 2) return; e.preventDefault(); lenis.scrollTo(t, {offset:-70, duration:1.3}); }));
+}
 
 const trades = {
   'Roofing':['Roof leak? We\'ll be there today.','Free inspections','Get a free inspection',['Roof repair','Replacements','Storm damage','Insurance claims']],
@@ -516,6 +577,27 @@ $('faqs').innerHTML = [
   ['What if I cancel the monthly plan?','After the first 12 months you can cancel any time with 30 days\' notice. You keep your domain either way.'],
   ['Do I need to write anything?','No. I write the copy from what you tell me and send it to you to check. You just send photos of your work, or I help you pick some.']
 ].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+// scroll story
+const sp = $('sp'), old = $('old'), beats = [...document.querySelectorAll('#beats > div')];
+function setBeat(k){
+  beats.forEach(b=>b.classList.toggle('on', +b.dataset.k === k));
+  old.querySelectorAll('.mk').forEach(m=>m.classList.toggle('lit', +m.dataset.m === k));
+  old.classList.toggle('zoom', k === 4);
+  if(k === 5){
+    const src = $('scr'), dst = $('scr2');
+    ['--ac','--on','--sbg'].forEach(v=>dst.style.setProperty(v, src.style.getPropertyValue(v)));
+    dst.style.background = src.style.getPropertyValue('--sbg') || '#fff';
+    $('site2').innerHTML = $('site').innerHTML; $('url2').textContent = $('p-url').textContent;
+  } else { $('scr2').style.background = '#fff'; $('url2').textContent = 'ourcompany-fl.com'; }
+  sp.classList.toggle('fixed', k === 5);
+}
+const beatObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) setBeat(+e.target.dataset.k); }), {rootMargin:'-45% 0px -45% 0px'});
+beats.forEach(b=>beatObs.observe(b)); setBeat(1);
+
+// spotlight in the contact section
+const startSec = $('start');
+if(fine && !reduce) startSec.addEventListener('pointermove', e=>{ const r = startSec.getBoundingClientRect(); startSec.style.setProperty('--mx', (e.clientX-r.left)+'px'); startSec.style.setProperty('--my', (e.clientY-r.top)+'px'); });
 
 const nav = $('nav');
 addEventListener('scroll', ()=>nav.classList.toggle('line', scrollY > 8), {passive:true});
