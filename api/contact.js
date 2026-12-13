@@ -3,6 +3,8 @@
 //   RESEND_API_KEY  your Resend API key (starts with re_)
 //   LEAD_TO         where leads go, e.g. jeremy@tampaleadstudio.com
 //   LEAD_FROM       a sender on a domain you verified in Resend, e.g. TampaLead Studio <leads@tampaleadstudio.com>
+// Optional:
+//   LEAD_FROM_FALLBACK  used if Resend rejects LEAD_FROM (default: TampaLead Studio <leads@rethread.io>)
 
 const clean = (v, max = 200) => String(v ?? '').trim().slice(0, max);
 const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -60,26 +62,32 @@ module.exports = async (req, res) => {
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
 
-  try {
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: LEAD_FROM,
-        to: LEAD_TO.split(',').map((s) => s.trim()),
-        reply_to: lead.email,
-        subject: `New mockup request: ${lead.business || lead.name}${lead.trade ? ` (${lead.trade})` : ''}`,
-        html,
-        text,
-      }),
-    });
-    if (!r.ok) {
-      console.error('Resend error', r.status, await r.text());
-      return res.status(502).json({ error: 'Could not send email' });
+  // Try the main sender first. If Resend rejects it (for example while tampaleadstudio.com
+  // is still being verified), fall back to the already-verified rethread.io sender.
+  const senders = [LEAD_FROM, process.env.LEAD_FROM_FALLBACK || 'TampaLead Studio <leads@rethread.io>']
+    .filter((v, i, a) => v && a.indexOf(v) === i);
+  const message = {
+    to: LEAD_TO.split(',').map((s) => s.trim()),
+    reply_to: lead.email,
+    subject: `New mockup request: ${lead.business || lead.name}${lead.trade ? ` (${lead.trade})` : ''}`,
+    html,
+    text,
+  };
+
+  for (const from of senders) {
+    try {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, ...message }),
+      });
+      if (r.ok) return res.status(200).json({ ok: true });
+      console.error('Resend error', r.status, 'from', from, await r.text());
+      if (r.status !== 403 && r.status !== 422) break; // only a sender problem is worth retrying
+    } catch (err) {
+      console.error('Resend request failed', err);
+      break;
     }
-    return res.status(200).json({ ok: true });
-  } catch (err) {
-    console.error('Resend request failed', err);
-    return res.status(502).json({ error: 'Could not send email' });
   }
+  return res.status(502).json({ error: 'Could not send email' });
 };
