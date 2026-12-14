@@ -48,13 +48,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:900px){.pill .lk{display:none}}
 .pill .cl-s{display:none}
 @media(max-width:400px){.pill .cl-l{display:none}.pill .cl-s{display:inline}}
-@media(max-width:600px){.logo span{display:none}.logo{padding:7px}}
+@media(max-width:600px){
+.nav{padding:10px 0;transition:transform .5s var(--e),background .3s,box-shadow .3s}
+.nav.bar{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(20,18,16,.08)}
+.logo{background:none;backdrop-filter:none;padding:0;min-height:44px;font-size:19px;gap:8px}
+.logo svg{width:26px;height:26px}
+.logo .st{display:none}
+.pill{background:none;backdrop-filter:none;padding:0;gap:6px}
+.pill .snd{background:rgba(255,255,255,.92);width:44px;justify-content:center;padding:0}
+}
+@media(max-width:380px){.pill .snd{display:none}}
 .pill,.logo{flex:none}
 .nav .wrap{justify-content:space-between}
 </style>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141210"/><path d="M22 4v24M22 5 4 26M22 5 10 26M22 5 16 26M22 5 28 26" stroke="#ff4a1c" stroke-width="1.6"/></svg><span>TampaLead Studio</span></a>
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141210"/><path d="M22 4v24M22 5 4 26M22 5 10 26M22 5 16 26M22 5 28 26" stroke="#ff4a1c" stroke-width="1.6"/></svg><span>TampaLead<span class="st"> Studio</span></span></a>
     <nav class="pill" aria-label="Main">
       <a class="lk" href="#process">Process</a>
       <a class="lk" href="#pricing">Pricing</a>
@@ -497,6 +506,7 @@ if(fine && !reduce){
 const nav = $('nav'), mark = $('mark'), mbar = $('mbar'), start = $('start'), cards = [...document.querySelectorAll('.card')];
 let lastY = 0, mqx = 0, vel = 0;
 function onScroll(y){
+  nav.classList.toggle('bar', y > 40);
   nav.classList.toggle('hide', y > lastY + 2 && y > innerHeight*.6);
   if(y < lastY - 2) nav.classList.remove('hide');
   vel = y - lastY; lastY = y;
