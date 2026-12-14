@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TampaLead Studio</title>
-<meta name="claude:search" content="Website for TampaLead Studio, a one-person Tampa Bay web studio that builds phone-first websites for local service businesses. The hero is a fan of bridge cables, like the Sunshine Skyway, that visitors pluck with the cursor like strings, with optional sound. Visitors try a live homepage generator for their own business, read why local sites lose calls, see the process and pricing, and request a free mockup. Signal orange, white and black, with stretching variable-width type, smooth scrolling and a custom cursor, in the style of an award-winning agency site.">
-<meta name="description" content="Phone-first websites for Tampa Bay service businesses. Type your business name and see your new homepage now, then get a free custom mockup. Email jeremy@tampaleadstudio.com.">
+<meta name="claude:search" content="Website for TampaLead Studio, a one-person Tampa Bay web studio that builds phone-first websites for local service businesses. The hero is a fan of Sunshine Skyway bridge cables that visitors pluck with the cursor like strings, with optional sound. Visitors read why local sites lose calls, see the two-week process and pricing, and request a free homepage mockup by email. Signal orange, white and black with bold consistent type.">
+<meta name="description" content="Phone-first websites for Tampa Bay service businesses. Get a free custom homepage mockup before you pay anything. Email jeremy@tampaleadstudio.com.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff4a1c'/%3E%3Cpath d='M22 4v24M22 5 4 26M22 5 10 26M22 5 16 26M22 5 28 26' stroke='%23141210' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   <div class="wrap">
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141210"/><path d="M22 4v24M22 5 4 26M22 5 10 26M22 5 16 26M22 5 28 26" stroke="#ff4a1c" stroke-width="1.6"/></svg><span>TampaLead Studio</span></a>
     <nav class="pill" aria-label="Main">
-      <a class="lk" href="#try">Try it</a>
       <a class="lk" href="#process">Process</a>
       <a class="lk" href="#pricing">Pricing</a>
       <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound for the bridge cables"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
@@ -84,176 +83,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
     <h1 data-split>Websites that make your phone ring.</h1>
     <div class="hrow">
       <p>I'm Jeremy. I build websites for Tampa Bay service businesses, and you'll see your new homepage before you pay a dollar.</p>
-      <a class="btn mag" href="#try" data-cursor="Try it">See your homepage now</a>
+      <a class="btn mag" href="#start" data-cursor="Free">Get a free mockup</a>
     </div>
   </div>
 </section>
+
+
 
 
 <style>
 .sec{padding:clamp(90px,12vw,170px) 0}
 .big{font-size:clamp(48px,7.4vw,120px);font-variation-settings:"wdth" 108}
-.try .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,100px);align-items:center}
-.foryou{display:inline-block;margin:22px 0 -8px;background:var(--or);color:#141210;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
-.foryou[hidden]{display:none}
-.try .lead{font-size:19px;color:var(--mute);max-width:44ch;margin:26px 0 36px}
-.gen{display:grid;gap:18px;max-width:560px}
-.gen label{display:grid;gap:8px;font-size:14px;font-weight:500}
-.gen .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 input,select{font:16px/1.3 Geist,sans-serif;min-height:54px;padding:12px 0;border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent;color:var(--ink);width:100%}
 select{cursor:pointer}
-.gen #g-name{font:800 clamp(26px,3vw,36px)/1.1 Anybody,sans-serif;font-variation-settings:"wdth" 108;min-height:64px}
-.sw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:500}
-.sw b{font-weight:500;margin-right:6px}
-.sw button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--c);cursor:pointer;position:relative;padding:0}
-.sw button[aria-pressed=true]::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--or)}
-.gen .btn{justify-self:start;margin-top:8px}
-.stage{display:grid;place-items:center;perspective:1600px;padding:20px 0}
-.phone{position:relative;width:min(330px,86vw);aspect-ratio:9/19.5;background:#1b1a19;border-radius:56px;padding:12px;transform:rotateY(var(--ry,-6deg)) rotateX(var(--rx,2deg));transition:transform .8s var(--e);box-shadow:inset 0 0 0 2px #3a3836,inset 0 0 0 4px #0c0b0a,40px 60px 90px -40px rgba(20,18,16,.5),0 2px 4px rgba(0,0,0,.2)}
-.phone::before,.phone::after{content:"";position:absolute;background:#2a2826;border-radius:3px;width:4px}
-.phone::before{left:-3px;top:22%;height:56px;box-shadow:0 70px 0 #2a2826}
-.phone::after{right:-3px;top:28%;height:84px}
-.isl{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:98px;height:29px;background:#000;border-radius:20px;z-index:5}
-.scr{position:relative;height:100%;border-radius:44px;overflow:hidden;background:var(--sbg);padding-top:48px;transition:background .5s;--ac:#ff4a1c;--on:#141210}
-.site{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;font-family:Geist,system-ui,sans-serif;padding-bottom:130px}
-.site::-webkit-scrollbar{display:none}
-@media (pointer:coarse){.site{overflow:hidden;pointer-events:none}.site *{pointer-events:none}}
-.glare{position:absolute;inset:0;border-radius:44px;pointer-events:none;z-index:6;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 30%)}
-.s-bar{position:absolute;left:10px;right:10px;bottom:62px;z-index:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;background:var(--barbg);backdrop-filter:blur(10px);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.s-bar span{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:11px;font-size:12px;font-weight:700}
-.s-bar span:first-child{background:var(--ac);color:var(--on)}
-.s-bar span:last-child{background:var(--b2);color:var(--b2t)}
-.safari{position:absolute;left:0;right:0;bottom:0;z-index:4;height:58px;background:rgba(246,245,243,.94);backdrop-filter:blur(10px);border-top:1px solid #e2ded8;display:flex;justify-content:center;padding-top:9px}
-.url{display:flex;align-items:center;gap:5px;height:30px;font:500 12.5px/1 -apple-system,system-ui,sans-serif;color:#1c1b1a;background:#fff;border-radius:11px;padding:0 14px;box-shadow:0 1px 3px rgba(0,0,0,.1);max-width:84%;white-space:nowrap;overflow:hidden}
-.url svg{width:11px;height:11px;flex:none;color:#5a5550}
-.site button{font:inherit;color:inherit;cursor:pointer}
-/* A: rapid response */
-.ta{background:#111;color:#f2efe9}
-.ta .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #2a2a2a;position:sticky;top:0;background:#111;z-index:2}
-.ta .wm{font:900 15px/1 Anybody,sans-serif;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:.04em;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ta .wm i{font-style:normal;color:var(--ac)}
-.ta .cl{font-size:11px;font-weight:700;background:var(--ac);color:var(--on);border-radius:6px;padding:7px 10px}
-.ta .hx{padding:18px 16px 20px;background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.035) 22px 44px)}
-.ta .live{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:600;border:1px solid #333;border-radius:999px;padding:6px 10px;background:#161616}
-.ta .live b{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
-.ta h3{font:900 43px/.86 Anybody,sans-serif;font-variation-settings:"wdth" 58;text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 12px}
-.ta h3 em{font-style:normal;color:var(--ac)}
-.ta .sub{font-size:12px;line-height:1.45;color:#a9a49d;margin:0 0 16px}
-.ta .big{display:flex;align-items:center;justify-content:space-between;background:var(--ac);color:var(--on);border-radius:12px;padding:12px 14px;font-weight:700;font-size:13px}
-.ta .big small{display:block;font-size:10px;font-weight:600;opacity:.75}
-.ta .big span:last-child{font:900 20px/1 Anybody,sans-serif;font-variation-settings:"wdth" 70}
-.ta .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #2a2a2a}
-.ta .facts div{padding:12px 8px;font-size:9.5px;color:#a9a49d;line-height:1.3}
-.ta .facts div+div{border-left:1px solid #2a2a2a}
-.ta .facts b{display:block;font:900 17px/1 Anybody,sans-serif;font-variation-settings:"wdth" 70;color:#f2efe9;text-transform:uppercase;margin-bottom:3px}
-.ta .svc{padding:6px 16px 10px}
-.ta .svc div{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #2a2a2a;font:800 19px/1 Anybody,sans-serif;font-variation-settings:"wdth" 75;text-transform:uppercase}
-.ta .svc span{font:600 10px/1 Geist,sans-serif;color:var(--ac);min-width:18px}
-.ta .area{margin:14px 16px;padding:14px;border:1px dashed #3a3a3a;border-radius:12px;font-size:11.5px;color:#a9a49d}
-.ta .area b{color:#f2efe9;display:block;font-size:13px;margin-bottom:3px}
-/* B: outdoor before/after */
-.tb{background:#fff;color:#16201a}
-.tb .hd{display:flex;align-items:center;gap:8px;padding:12px 16px;position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #eef0ec}
-.tb .dot{width:24px;height:24px;border-radius:50%;background:var(--ac);flex:none;position:relative}
-.tb .dot::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
-.tb .wm{font:800 14px/1.1 Geist,sans-serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tb .ba{position:relative;height:200px;margin:12px;border-radius:18px;overflow:hidden;--cut:55%}
-.tb .ba .l,.tb .ba .r{position:absolute;inset:0}
-.tb .ba .lb{position:absolute;top:10px;font-size:10px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:999px}
-.tb .ba .l{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-.tb .ba .bar{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4)}
-.tb .ba .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:#16201a;display:grid;place-items:center;font-size:13px;font-weight:700}
-.tb .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;border:0;min-height:0}
-.dirty-c{background:radial-gradient(ellipse 40% 30% at 25% 35%,rgba(40,36,30,.55),transparent 70%),radial-gradient(ellipse 35% 40% at 75% 70%,rgba(35,32,27,.5),transparent 70%),radial-gradient(ellipse 25% 20% at 60% 20%,rgba(60,70,40,.45),transparent 70%),radial-gradient(ellipse 30% 25% at 15% 85%,rgba(55,65,38,.5),transparent 70%),repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.35) 58px 60px),#8a857b}
-.clean-c{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%),repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.18) 58px 60px),#e3dfd7}
-.dirty-g{background:radial-gradient(circle at 25% 35%,#b9a55a 0 12%,transparent 13%),radial-gradient(circle at 70% 70%,#a8954e 0 16%,transparent 17%),radial-gradient(circle at 55% 25%,#9c8b4a 0 9%,transparent 10%),#7f9a4e}
-.clean-g{background:repeating-linear-gradient(90deg,#3f9a4a 0 30px,#4fae58 30px 60px)}
-.tb .copy{padding:6px 16px 16px}
-.tb h3{font:800 30px/.98 Anybody,sans-serif;font-variation-settings:"wdth" 88;letter-spacing:-.02em;margin:0 0 8px}
-.tb .sub{font-size:12px;color:#5b665e;margin:0}
-.tb .q{margin:4px 12px 12px;padding:14px;border-radius:18px;background:#f3f6f1}
-.tb .q b{display:block;font-size:13px;margin-bottom:10px}
-.tb .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.tb .opts button{border:1.5px solid #d7ddd3;background:#fff;border-radius:10px;padding:9px 4px;font-size:11px;font-weight:600}
-.tb .opts button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:var(--on)}
-.tb .est{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:#5b665e}
-.tb .est strong{font:800 22px/1 Anybody,sans-serif;font-variation-settings:"wdth" 80;color:#16201a}
-.tb .svc{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 12px}
-.tb .svc span{font-size:11px;font-weight:600;padding:8px 11px;border-radius:999px;background:#f3f6f1}
-.tb .area{padding:4px 16px;font-size:11.5px;color:#5b665e}
-/* C: studio (med spa, dental) */
-.tc{background:#fbf6f2;color:#2b211d}
-.tc .hd{text-align:center;padding:14px 16px 10px;position:sticky;top:0;background:#fbf6f2;z-index:2}
-.tc .wm{font:500 19px/1.05 Fraunces,Georgia,serif;letter-spacing:.01em}
-.tc .tl{display:block;font-size:9px;letter-spacing:.14em;color:#8a7a70;margin-top:3px}
-.tc .arch{margin:6px 22px 0;height:170px;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ac) 35%,#fff) 0 30%,color-mix(in srgb,var(--ac) 22%,#f6e8e1) 60%);position:relative;overflow:hidden}
-.tc .arch::after{content:"";position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;background:color-mix(in srgb,var(--ac) 45%,#fff);opacity:.6}
-.tc h3{font:400 32px/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;text-align:center;margin:18px 18px 8px}
-.tc h3 em{font-style:italic}
-.tc .sub{font-size:12px;color:#7a6a60;text-align:center;margin:0 22px 14px}
-.tc .book{margin:0 14px;padding:14px;border-radius:18px;background:#fff;box-shadow:0 1px 0 #efe5de}
-.tc .book b{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}
-.tc .book b span{color:#8a7a70;font-weight:500}
-.tc .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.tc .slots button{border:1px solid #e7dbd3;background:#fff;border-radius:999px;padding:8px 0;font-size:11.5px;font-weight:600}
-.tc .slots button[aria-pressed=true]{background:#2b211d;color:#fff;border-color:#2b211d}
-.tc .menu{padding:16px 18px 6px}
-.tc .menu div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #eadfd8;font:400 15px/1.2 Fraunces,Georgia,serif}
-.tc .menu span{font:500 10.5px/1 Geist,sans-serif;color:#8a7a70;white-space:nowrap}
-.tc .area{padding:10px 18px;font-size:11.5px;color:#7a6a60;text-align:center}
-/* D: gloss (detailing) */
-.td{background:#0b0b0c;color:#eceae6}
-.td .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;background:#0b0b0c;z-index:2}
-.td .wm{font:700 13px/1 Geist,sans-serif;letter-spacing:.18em;text-transform:uppercase;max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.td .hd span{font-size:10.5px;color:#8f8c87}
-.td .hx{position:relative;height:200px;margin:4px 12px 0;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 70%,#000) 0%,#050506 75%)}
-.td .hx::before{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.28) 46%,rgba(255,255,255,.05) 52%,transparent 60%);}
-.td .hx i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95) 0 14%,rgba(255,255,255,.18) 30%,rgba(0,0,0,.25) 70%,rgba(255,255,255,.35) 100%);box-shadow:0 1px 2px rgba(0,0,0,.6)}
-.td .hx span{position:absolute;left:12px;bottom:10px;font-size:10px;font-weight:600;color:rgba(255,255,255,.75)}
-.td h3{font:800 34px/.92 Anybody,sans-serif;font-variation-settings:"wdth" 100;letter-spacing:-.02em;margin:18px 16px 8px}
-.td .sub{font-size:12px;color:#8f8c87;margin:0 16px 14px}
-.td .pk{display:flex;gap:8px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}
-.td .pk div{flex:none;width:150px;border:1px solid #26262a;border-radius:16px;padding:12px;background:#121214}
-.td .pk div.hot{border-color:var(--ac)}
-.td .pk b{display:block;font:800 18px/1 Anybody,sans-serif;font-variation-settings:"wdth" 90;margin-bottom:6px}
-.td .pk span{font-size:10.5px;color:#8f8c87;line-height:1.4;display:block}
-.td .pk em{display:block;font-style:normal;font-size:10px;color:var(--ac);margin-top:8px;font-weight:700}
-.td .area{padding:14px 16px;font-size:11.5px;color:#8f8c87}
-@media(max-width:960px){.try .grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.gen .two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="sec try" id="try">
-  <div class="wrap grid">
-    <div>
-      <h2 class="big" data-split>Try it on your business.</h2>
-      <p class="foryou" id="foryou" hidden></p>
-      <p class="lead">Type your business name and watch your homepage build itself. Then I'll design the real one for free, with your photos, services and phone number.</p>
-      <form class="gen" id="gen" onsubmit="return false" aria-label="Preview your homepage">
-        <label for="g-name">Business name<input id="g-name" value="Bayside Roofing" maxlength="34" autocomplete="organization"></label>
-        <div class="two">
-          <label for="g-trade">Trade<select id="g-trade"></select></label>
-          <label for="g-town">Town<input id="g-town" value="South Tampa" maxlength="24"></label>
-        </div>
-        <div class="sw" role="group" aria-label="Color scheme"><b>Colors</b></div>
-        <a class="btn mag" href="#start" id="g-go" data-cursor="Free">Get the real one, free</a>
-      </form>
-    </div>
-    <div class="stage" id="stage">
-      <div class="phone" aria-label="Homepage preview">
-        <span class="isl" aria-hidden="true"></span>
-        <div class="scr" id="scr">
-          <div class="site" id="site" data-lenis-prevent tabindex="0" aria-label="Preview website, scrollable"></div>
-          <div class="s-bar" aria-hidden="true"><span>Call now</span><span id="p-b2">Text us</span></div>
-          <div class="safari" aria-hidden="true"><span class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="p-url"></span></span></div>
-          <span class="glare" aria-hidden="true"></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
 .why{background:var(--k);color:#f6f3ee}
 .why .big{max-width:12ch}
 .why .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:80px;border-top:1px solid rgba(246,243,238,.25)}
@@ -599,115 +441,8 @@ const hro = new ResizeObserver(()=>layout()); hro.observe(document.querySelector
 // opening strum
 if(!reduce) strings.forEach((s,k)=>setTimeout(()=>{ s.v += (k%2?1:-1)*18; }, 500 + k*45));
 
-// ---------- generator ----------
-const trades = {
-  'Roofing':['Roof leak? We\'ll be there today.','Free inspections','Get a free inspection',['Roof repair','Replacements','Storm damage','Insurance claims']],
-  'HVAC':['AC out? Same-day repair.','24/7 emergency service','Book a service call',['AC repair','New systems','Maintenance plans','Duct cleaning']],
-  'Plumbing':['Leaks and clogs fixed today.','Upfront pricing','Get a quote',['Drain cleaning','Water heaters','Leak repair','Repipes']],
-  'Pressure washing':['Driveways that look new again.','Free quotes in minutes','Get a quote',['Driveways','Roof washing','Pool decks','House washing']],
-  'Landscaping':['A yard the neighbors notice.','Weekly and one-time service','Get a quote',['Lawn care','Sod install','Irrigation','Tree trimming']],
-  'Auto detailing':['Showroom shine in your driveway.','We come to you','Book a detail',['Full details','Ceramic coating','Interiors','Fleet washes']],
-  'Med spa':['Look rested. Book in two taps.','New client offers','Book a consult',['Botox','Fillers','Facials','Laser']],
-  'Dental':['New patients seen this week.','Most insurance accepted','Book a visit',['Cleanings','Whitening','Implants','Emergencies']],
-  'Something else':['Local, trusted and easy to reach.','Free estimates','Get a quote',['Service one','Service two','Service three','Service four']]
-};
-const schemes = [['Signal','#ff4a1c','#141210'],['Blue','#2f6bff','#ffffff'],['Green','#1f9a55','#ffffff'],['Gold','#ffc21a','#141210']];
-const names = Object.keys(trades);
-$('g-trade').innerHTML = names.map(n=>`<option>${n}</option>`).join('');
-$('f-trade').innerHTML = names.map(n=>`<option>${n}</option>`).join('');
-const sw = document.querySelector('.sw'); let scheme = 0;
-schemes.forEach(([label,ac],i)=>{
-  const b = document.createElement('button'); b.type='button'; b.style.setProperty('--c',ac); b.setAttribute('aria-label',label+' brand color'); b.setAttribute('aria-pressed', i===0);
-  b.addEventListener('click',()=>{ scheme=i; sw.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed', j===i)); gen(); });
-  sw.appendChild(b);
-});
-const esc = v => String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const kind = t => ({'Pressure washing':'b','Landscaping':'b','Med spa':'c','Dental':'c','Auto detailing':'d'})[t] || 'a';
-const towns = {'south tampa':['Hyde Park','Davis Islands','Palma Ceia'],'tampa':['Seminole Heights','Carrollwood','Westchase'],'brandon':['Valrico','Riverview','Seffner'],'st. pete':['Kenwood','Gulfport','Pinellas Park'],'st. petersburg':['Kenwood','Gulfport','Pinellas Park'],'clearwater':['Dunedin','Largo','Safety Harbor'],'riverview':['Brandon','Apollo Beach','Ruskin'],'wesley chapel':['Lutz','New Tampa','Land O\' Lakes']};
-// trade-specific detail for each layout
-const extra = {
-  'Roofing':{h:['Roof leak?','We\'ll be there','today.'],f:[['24/7','Storm response'],['Free','Inspections'],['Ins.','Claims help']]},
-  'HVAC':{h:['AC out?','Cool again','tonight.'],f:[['Same','Day service'],['24/7','Emergencies'],['0%','Financing']]},
-  'Plumbing':{h:['Leak or clog?','Fixed','today.'],f:[['1 hr','Arrival window'],['Upfront','Pricing'],['24/7','Emergencies']]},
-  'Something else':{h:['Need help?','We show up','fast.'],f:[['Free','Estimates'],['Local','Team'],['Fair','Pricing']]},
-  'Pressure washing':{h:'Driveways that look brand new again.',d:['dirty-c','clean-c'],o:['Driveway','Driveway + walk','Whole house'],p:['$149','$219','$349']},
-  'Landscaping':{h:'A yard the whole street notices.',d:['dirty-g','clean-g'],o:['Small yard','Medium yard','Large yard'],p:['$45','$65','$95']},
-  'Med spa':{h:['Look rested,','<em>not done.</em>'],t:'Aesthetics studio',m:[['Neurotoxin','30 min'],['Lip filler','45 min'],['HydraFacial','60 min'],['Laser hair removal','30 min']]},
-  'Dental':{h:['A dentist you','<em>actually like.</em>'],t:'Family and cosmetic dentistry',m:[['New patient exam','60 min'],['Cleaning','45 min'],['Whitening','90 min'],['Emergency visit','Same day']]},
-  'Auto detailing':{h:'Showroom shine. In your driveway.',k:[['Express','Wash, wax and interior wipe-down.','2 hours'],['Full detail','Paint correction and deep interior.','5 hours'],['Ceramic','Multi-year protection and gloss.','1–2 days']]}
-};
-let lastKey = '', qSel = 1, slot = 1;
-function gen(){
-  const name = $('g-name').value.trim() || 'Your Business', town = $('g-town').value.trim() || 'Tampa', trade = $('g-trade').value;
-  const [, , q, svcs] = trades[trade], [, ac, on] = schemes[scheme], k = kind(trade), x = extra[trade], s = $('scr');
-  const N = esc(name), T = esc(town), near = (towns[town.toLowerCase()] || ['Tampa','St. Pete','Brandon']).map(esc).join(', ');
-  s.style.setProperty('--ac', ac); s.style.setProperty('--on', on);
-  const theme = {a:['#111','rgba(30,30,30,.9)','#2b2b2b','#fff'],b:['#fff','rgba(255,255,255,.92)','#16201a','#fff'],c:['#fbf6f2','rgba(255,255,255,.92)','#2b211d','#fff'],d:['#0b0b0c','rgba(24,24,26,.9)','#26262a','#fff']}[k];
-  s.style.setProperty('--sbg', theme[0]); s.style.setProperty('--barbg', theme[1]); s.style.setProperty('--b2', theme[2]); s.style.setProperty('--b2t', theme[3]);
-  $('p-b2').textContent = k==='c' ? 'Book online' : k==='d' ? 'Get a quote' : 'Text us';
-  $('p-url').textContent = (name.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'').slice(0,26) || 'yourbusiness') + '.com';
-  let html = '';
-  if(k==='a'){
-    const words = N.split(' '), last = words.pop();
-    html = `<div class="ta"><div class="hd"><span class="wm">${words.join(' ')} <i>${last}</i></span><span class="cl">Call</span></div>
-      <div class="hx"><span class="live"><b></b>Crews available today in ${T}</span>
-      <h3>${x.h[0]}<br>${x.h[1]}<br><em>${x.h[2]}</em></h3>
-      <p class="sub">Licensed, insured and local. A real person answers, day or night.</p>
-      <div class="big"><span><small>Tap to call</small>(813) 555-0142</span><span>→</span></div></div>
-      <div class="facts">${x.f.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('')}</div>
-      <div class="svc">${svcs.map((v,i)=>`<div><span>0${i+1}</span>${esc(v)}</div>`).join('')}</div>
-      <div class="area"><b>Serving ${T} and nearby</b>${near} and the rest of the Bay area.</div></div>`;
-  } else if(k==='b'){
-    html = `<div class="tb"><div class="hd"><span class="dot"></span><span class="wm">${N}</span></div>
-      <div class="ba" id="ba"><div class="r ${x.d[1]}"></div><div class="l ${x.d[0]}"></div><span class="lb" style="left:10px">Before</span><span class="lb" style="right:10px">After</span><span class="bar"></span><input type="range" min="0" max="100" value="55" aria-label="Compare before and after"></div>
-      <div class="copy"><h3>${x.h}</h3><p class="sub">Serving ${T}, ${near}. Instant quote below, no phone tag.</p></div>
-      <div class="q"><b>Get an instant estimate</b><div class="opts">${x.o.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===qSel}">${o}</button>`).join('')}</div>
-      <div class="est"><span>Starting at</span><strong id="est">${x.p[qSel]}</strong></div></div>
-      <div class="svc">${svcs.map(v=>`<span>${esc(v)}</span>`).join('')}</div></div>`;
-  } else if(k==='c'){
-    html = `<div class="tc"><div class="hd"><div class="wm">${N}</div><span class="tl">${x.t} in ${T}</span></div>
-      <div class="arch"></div>
-      <h3>${x.h[0]}<br>${x.h[1]}</h3>
-      <p class="sub">${k && trade==='Dental' ? 'New patients welcome. Most insurance accepted.' : 'Natural results from licensed providers.'}</p>
-      <div class="book"><b>Next available <span>Today</span></b><div class="slots">${['10:30','1:15','4:45'].map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===slot}">${t}</button>`).join('')}</div></div>
-      <div class="menu">${x.m.map(([a,b])=>`<div>${a}<span>${b}</span></div>`).join('')}</div>
-      <div class="area">Serving ${T}, ${near}.</div></div>`;
-  } else {
-    let seed = 7; const rnd = ()=>{ seed = (seed*9301+49297)%233280; return seed/233280; };
-    const beads = Array.from({length:46},()=>{ const d = 3 + rnd()*rnd()*16; return `<i style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*100).toFixed(1)}%;width:${d.toFixed(1)}px;height:${(d*.92).toFixed(1)}px"></i>`; }).join('');
-    html = `<div class="td"><div class="hd"><span class="wm">${N}</span><span>Mobile</span></div>
-      <div class="hx">${beads}</div>
-      <h3>${x.h}</h3><p class="sub">We come to your home or office anywhere in ${T}, ${near}.</p>
-      <div class="pk">${x.k.map(([a,b,c],i)=>`<div class="${i===1?'hot':''}"><b>${a}</b><span>${b}</span><em>${c}</em></div>`).join('')}</div>
-      <div class="area">Fully insured. Water and power on board.</div></div>`;
-  }
-  const site = $('site'), key = trade+'|'+name+'|'+town;
-  site.innerHTML = html;
-  if(key.split('|')[0] !== lastKey.split('|')[0]) site.scrollTop = 0;
-  lastKey = key;
-  const ba = $('ba');
-  if(ba){ const r = ba.querySelector('input'); r.addEventListener('input', ()=>ba.style.setProperty('--cut', r.value+'%')); }
-  site.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click', ()=>{ qSel = +b.dataset.i; site.querySelectorAll('.opts button').forEach(o=>o.setAttribute('aria-pressed', o===b)); $('est').textContent = x.p[qSel]; }));
-  site.querySelectorAll('.slots button').forEach(b=>b.addEventListener('click', ()=>{ slot = +b.dataset.i; site.querySelectorAll('.slots button').forEach(o=>o.setAttribute('aria-pressed', o===b)); }));
-}
-// personal preview links: ?name=Bayside+Roofing&trade=Roofing&town=Brandon
-(()=>{
-  const q = new URLSearchParams(location.search), n = (q.get('name')||'').trim().slice(0,34), tw = (q.get('town')||'').trim().slice(0,24), tr = (q.get('trade')||'').trim().toLowerCase();
-  if(!n) return;
-  $('g-name').value = n;
-  if(tw) $('g-town').value = tw;
-  const match = names.find(x => x.toLowerCase() === tr) || names.find(x => tr && x.toLowerCase().startsWith(tr.split(' ')[0]));
-  if(match) $('g-trade').value = match;
-  const fy = $('foryou'); fy.textContent = `I made this preview for ${n}. Change anything below.`; fy.hidden = false;
-  setTimeout(()=>{ const t = $('try'); if(lenis) lenis.scrollTo(t, {duration:1.6}); else t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }, 900);
-})();
-['g-name','g-town','g-trade'].forEach(id=>$(id).addEventListener('input', gen)); gen();
-$('g-go').addEventListener('click',()=>{ $('f-co').value = $('g-name').value.trim(); $('f-trade').value = $('g-trade').value; });
-const stage = $('stage'), phone = document.querySelector('.phone');
-if(!reduce && fine) document.querySelector('.try').addEventListener('pointermove', e=>{
-  const r = stage.getBoundingClientRect(), x = (e.clientX-(r.left+r.width/2))/r.width, y = (e.clientY-(r.top+r.height/2))/r.height;
-  phone.style.setProperty('--ry', `${-6 + x*8}deg`); phone.style.setProperty('--rx', `${2 - y*5}deg`);
-});
+// ---------- form trade list ----------
+$('f-trade').innerHTML = ['Roofing','HVAC','Plumbing','Pressure washing','Landscaping','Auto detailing','Med spa','Dental','Something else'].map(n=>`<option>${n}</option>`).join('');
 
 // ---------- faq ----------
 $('faqs').innerHTML = [
